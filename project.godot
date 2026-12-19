@@ -29,6 +29,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Coin Collector"
 
+[global_group]
+
+player=""
+
 [gui]
 
 common/auto_focus_strategy=1

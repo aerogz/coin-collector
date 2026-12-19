@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bykvhfvus70sy" path="res://Scenes/world_environment.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dl0riyfe8yk" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://cw8vcr2de7v7h" path="res://Scenes/game_manager.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cakgx0gvky3wh" path="res://Scenes/Coin/coin.tscn" id="3_8gbba"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7u77a"]
@@ -15,7 +16,13 @@ sky_material = SubResource("ProceduralSkyMaterial_7u77a")
 background_mode = 2
 sky = SubResource("Sky_jjgbg")
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_kry3j"]
+
 [node name="Main" type="Node3D" unique_id=1344284884]
+
+[node name="GameManager" type="Node" parent="." unique_id=1162586686]
+unique_name_in_owner = true
+script = ExtResource("1_jjvhh")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1522892138]
 environment = SubResource("Environment_bo1nx")
@@ -123,8 +130,36 @@ size = Vector3(2.4, 3.2, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0.4000001, -13.400001)
 omni_range = 7.4
 
-[node name="Player" parent="." unique_id=357699883 instance=ExtResource("1_jjgbg")]
+[node name="Player" parent="." unique_id=357699883 groups=["player"] instance=ExtResource("1_jjgbg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1, -0.2)
 
-[node name="Coin" parent="." unique_id=769786012 instance=ExtResource("3_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.6, -8.7)
+[node name="DeathTimer" type="Timer" parent="Player" unique_id=1784980015]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true
+
+[node name="Coins" type="Node3D" parent="." unique_id=2109944418]
+
+[node name="Coin" parent="Coins" unique_id=769786012 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0.3, -15.3)
+
+[node name="Coin2" parent="Coins" unique_id=2123685118 instance=ExtResource("3_8gbba")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 18.9, 0.3, -12.000002)
+
+[node name="Coin3" parent="Coins" unique_id=1376908011 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, -0.6, 13.400001)
+
+[node name="Coin4" parent="Coins" unique_id=1386815585 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, 0.3, -38.9)
+
+[node name="Coin5" parent="Coins" unique_id=1011810648 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1, 1, 15.2)
+
+[node name="DeathZone" type="Area3D" parent="." unique_id=1753122264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -24.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathZone" unique_id=1128075213]
+shape = SubResource("WorldBoundaryShape3D_kry3j")
+
+[connection signal="timeout" from="Player/DeathTimer" to="Player" method="_on_death_timer_timeout"]
+[connection signal="body_entered" from="DeathZone" to="Player" method="_on_death_zone_body_entered"]

@@ -10,5 +10,6 @@ func _physics_process(delta: float) -> void:
 	rotate_y(8.0 * delta)
 
 func _on_body_entered(body: Node3D) -> void:
-	SignalBus.coin_collected.emit()
-	queue_free()
+	if body.is_in_group("player"):
+		SignalBus.coin_collected.emit()
+		queue_free()

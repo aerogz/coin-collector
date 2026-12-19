@@ -1,11 +1,12 @@
 extends CharacterBody3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const SPEED = 6.0
+const JUMP_VELOCITY = 6.0
 const MOUSE_SENSITIVITY = 0.002
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var death_timer: Timer = $DeathTimer
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -42,3 +43,9 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+func _on_death_zone_body_entered(body: Node3D) -> void:
+	print("You died!")
+	death_timer.start()
+func _on_death_timer_timeout() -> void:
+	get_tree().reload_current_scene()
