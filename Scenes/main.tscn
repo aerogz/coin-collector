@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bykvhfvus70sy" path="res://Scenes/world_environment.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dl0riyfe8yk" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cakgx0gvky3wh" path="res://Scenes/Coin/coin.tscn" id="3_8gbba"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7u77a"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -13,9 +14,6 @@ sky_material = SubResource("ProceduralSkyMaterial_7u77a")
 [sub_resource type="Environment" id="Environment_bo1nx"]
 background_mode = 2
 sky = SubResource("Sky_jjgbg")
-ssao_enabled = true
-ssil_enabled = true
-sdfgi_enabled = true
 
 [node name="Main" type="Node3D" unique_id=1344284884]
 
@@ -32,9 +30,9 @@ shadow_enabled = true
 [node name="TestWorld" type="Node3D" parent="." unique_id=613185826]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="TestWorld" unique_id=61000900]
-transform = Transform3D(40.768, 0, 0, 0, 1, 0, 0, 0, 39.78, -2.0384007, -1.5851187, 0)
+transform = Transform3D(40.768, 0, 0, 0, 1, 0, 0, 0, 39.78, 0, -1.5851187, 0)
 use_collision = true
-size = Vector3(1.1, 1, 1)
+size = Vector3(1.2, 1, 1)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="TestWorld" unique_id=1428929140]
 transform = Transform3D(8.5, 0, 0, 0, 4.4, 0, 0, 0, 1, -13.314812, 1.8, 8.133501)
@@ -95,5 +93,38 @@ use_collision = true
 transform = Transform3D(4.32, 0, 0, 0, 1, 0, 0, 0, 4, 16.4, 0, 15.3)
 use_collision = true
 
+[node name="CSGBox3D12" type="CSGBox3D" parent="TestWorld" unique_id=1620246463]
+transform = Transform3D(-4.554419e-09, -4.3999996, 4.371802e-08, -0.07690212, -1.923301e-07, -0.99995905, 8.499651, 0, -0.009047307, 18.082663, 11.24, -10.233244)
+use_collision = true
+size = Vector3(2.4, 3.2, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="TestWorld" unique_id=1680033158]
+transform = Transform3D(-4.5544195e-09, -4.3999996, 4.371802e-08, 8.49965, -7.469172e-15, -0.009047262, 0.07690174, 1.9233009e-07, 0.999959, 18.082663, 4.465122, -20.26016)
+use_collision = true
+size = Vector3(1.7, 3.2, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="TestWorld" unique_id=1499867800]
+transform = Transform3D(8.499651, 0, -0.009047264, 0, 4.4, 0, 0.07690174, 0, 0.999959, 18.382383, 4.44, -0.27172273)
+use_collision = true
+size = Vector3(1.6, 3.2, 1)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="TestWorld/CSGBox3D14" unique_id=700111974]
+transform = Transform3D(0.9569473, 3.4924597e-10, 2.910383e-11, 0, 0.009862682, 2.6202323, -2.2351742e-08, -1.2338357, 0.40548968, 0.01306963, -0.8699641, -0.89054537)
+operation = 2
+use_collision = true
+height = 2.6359863
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="TestWorld" unique_id=670460048]
+transform = Transform3D(-0.07690213, 0, -0.99995905, 0, 4.4, 0, 8.499652, 0, -0.009047309, 24.682663, 4.44, -10.233244)
+use_collision = true
+size = Vector3(2.4, 3.2, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="TestWorld" unique_id=1033562205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0.4000001, -13.400001)
+omni_range = 7.4
+
 [node name="Player" parent="." unique_id=357699883 instance=ExtResource("1_jjgbg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1, -0.2)
+
+[node name="Coin" parent="." unique_id=769786012 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.6, -8.7)
