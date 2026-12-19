@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dl0riyfe8yk" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://cw8vcr2de7v7h" path="res://Scenes/game_manager.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cakgx0gvky3wh" path="res://Scenes/Coin/coin.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://18auxaj82w38" path="res://Scenes/UI/HUD/hud.tscn" id="5_kry3j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7u77a"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -160,6 +161,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -24.6, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DeathZone" unique_id=1128075213]
 shape = SubResource("WorldBoundaryShape3D_kry3j")
+
+[node name="HUD" parent="." unique_id=1826858065 instance=ExtResource("5_kry3j")]
+mouse_filter = 2
 
 [connection signal="timeout" from="Player/DeathTimer" to="Player" method="_on_death_timer_timeout"]
 [connection signal="body_entered" from="DeathZone" to="Player" method="_on_death_zone_body_entered"]

@@ -10,3 +10,5 @@ func _process(delta: float) -> void:
 
 func coin_collected() -> void:
 	coins += 1
+	if coins == 5:
+			get_tree().change_scene_to_file("res://Scenes/UI/End/level_completed.tscn")
